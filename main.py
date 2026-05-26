@@ -1,0 +1,28 @@
+import cv2
+import matplotlib.pyplot as plt
+image = cv2.imread('example (1) (1).jpg')
+image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+height, width = image.shape[:2]
+center = (width // 2, height // 2)
+rotation_matrix = cv2.getRotationMatrix2D(center, 45, 1.0)
+rotated_image = cv2.warpAffine(image, rotation_matrix, (width, height))
+cv2.imwrite('output/rotated.jpg', rotated_image)
+brightened_image = cv2.convertScaleAbs(image, alpha=1.2, beta=50)
+cv2.imwrite('output/brightened.jpg', brightened_image)
+cropped_image = image[100:400, 100:400]
+cv2.imwrite('output/cropped.jpg', cropped_image)
+fig, axes = plt.subplots(1, 4, figsize=(16, 5))
+axes[0].imshow(image_rgb)
+axes[0].set_title('Original')
+axes[0].axis('off')
+axes[1].imshow(cv2.cvtColor(rotated_image, cv2.COLOR_BGR2RGB))
+axes[1].set_title('Rotated')
+axes[1].axis('off')
+axes[2].imshow(cv2.cvtColor(brightened_image, cv2.COLOR_BGR2RGB))
+axes[2].set_title('Brightened')
+axes[2].axis('off')
+axes[3].imshow(cv2.cvtColor(cropped_image, cv2.COLOR_BGR2RGB))
+axes[3].set_title('Cropped')
+axes[3].axis('off')
+plt.tight_layout()
+plt.show()
